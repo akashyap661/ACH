@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+	<Properties>
+		<Property name="APP_LOG_ROOT">D:\NovelVox\nds-server\logs</Property>
+	</Properties>
+	<Appenders>
+		<Console name="Console" target="SYSTEM_OUT">
+			<PatternLayout
+				pattern="%style{%d{ISO8601}}{black} %highlight{%-5level }[%style{%t}{bright,blue}] %style{%C{1.}}{bright,yellow}: %msg%n%throwable" />
+		</Console>
+
+
+		<RollingFile name="ACH"
+			fileName="${APP_LOG_ROOT}/ACH.log" append="true"
+			filePattern="${APP_LOG_ROOT}/ACH-%i.log">
+			<PatternLayout>
+				<pattern>%style{%d{ISO8601}}{black} %highlight{%-5level
+					}[%style{%t}{bright,blue}] %style{%C{1.}}{bright,yellow}:
+					%msg%n%throwable</pattern>
+			</PatternLayout>
+			<Policies>
+				<SizeBasedTriggeringPolicy size="50 mb" />
+			</Policies>
+			<DefaultRolloverStrategy max="5" />
+		</RollingFile>
+
+	</Appenders>
+
+	<Loggers>
+		<Root level="debug">
+			<AppenderRef ref="Console" />
+			<AppenderRef ref="ACH" />
+		</Root>
+	</Loggers>
+
+</Configuration>
